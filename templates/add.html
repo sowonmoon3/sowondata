@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>환자 등록</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f7fb;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 900px; /* 기존에 400px, 600px 등으로 되어 있었다면 크게 늘리기 */
+        width: 90%; /* 화면에 거의 꽉 차게 */
+        margin: 0 auto; /* 가운데 정렬 */
+        padding: 20px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .form-container {
+        max-width: 600px; /* 폼도 적당히 넓게 */
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      h1 {
+        text-align: center;
+        color: #004882ff;
+        margin-bottom: 20px;
+      }
+      label {
+        font-weight: 600;
+        margin-top: 12px;
+        display: block;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+      }
+      button {
+        margin-top: 20px;
+        padding: 12px;
+        background: #004882ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+        font-weight: bold;
+      }
+      button:hover {
+        background: #004882ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>새 환자 등록</h1>
+      <form method="POST">
+        <label>이름</label>
+        <input type="text" name="name" required />
+        <label>나이</label>
+        <input type="number" name="age" />
+        <label>성별</label>
+        <input type="text" name="gender" required />
+        <label>혈액형</label>
+        <input type="text" name="Blood_Type" required />
+        <label>질병</label>
+        <input type="text" name="Medical_Condition" required />
+        <label>입원일</label>
+        <input type="date" name="Date_of_Admission" />
+        <label>의사</label>
+        <input type="text" name="Doctor" />
+        <label>병원</label>
+        <input type="text" name="Hospital" />
+        <label>보험사</label>
+        <input type="text" name="Insurance_Provider" />
+        <label>청구 금액</label>
+        <input type="number" step="0.01" name="Billing_Amount" />
+        <label>병실 번호</label>
+        <input type="number" name="Room_Number" />
+        <label>입원 유형</label>
+        <input type="text" name="Admission_Type" />
+        <label>퇴원일</label>
+        <input type="date" name="Discharge_Date" />
+        <label>복용 약</label>
+        <input type="text" name="Medication" />
+        <label>검사 결과</label>
+        <input type="text" name="Test_Results" />
+        <button type="submit">저장</button>
+      </form>
+    </div>
+  </body>
+</html>

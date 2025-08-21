@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>검색 결과</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f7fb;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        text-align: center;
+        color: #004882ff;
+        margin-bottom: 20px;
+      }
+      table {
+        table-layout: auto;
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+      th,
+      td {
+        white-space: nowrap; /* 텍스트 줄바꿈 방지 */
+        text-align: center; /* 중앙 정렬 */
+        vertical-align: middle; /* 세로 가운데 정렬 */
+        padding: 8px 12px;
+        border: 1px solid #e0e0e0;
+
+        text-align: center;
+      }
+      th {
+        background: #004882ff;
+        color: white;
+      }
+      tr:nth-child(even) {
+        background: #f9f9f9;
+      }
+      a.button {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #4caf50;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      a.button:hover {
+        background: #388e3c;
+      }
+      .back {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #004882ff;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .back:hover {
+        color: #004882ff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>검색 결과</h1>
+      {% if patients %}
+      <table>
+        <tr>
+          {% for col in patients[0].keys() %}
+          <th>{{ col }}</th>
+          {% endfor %}
+          <th>수정</th>
+        </tr>
+        {% for p in patients %}
+        <tr>
+          {% for value in p %}
+          <td>{{ value }}</td>
+          {% endfor %}
+          <td>
+            <a
+              class="button"
+              href="{{ url_for('edit_patient', name=p['Name'], age=p['Age']) }}"
+              >수정</a
+            >
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p style="text-align: center">검색 결과가 없습니다.</p>
+      {% endif %}
+      <a class="back" href="{{ url_for('index') }}">← 뒤로가기</a>
+    </div>
+  </body>
+</html>

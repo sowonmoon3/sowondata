@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthBase - 환자 검색</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f7fb;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 30px;
+        text-align: center;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        text-align: center;
+        color: #004882ff;
+        margin-bottom: 10px;
+      }
+      .welcome {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .logout-btn {
+        display: inline-block;
+        margin-top: 8px;
+        color: #f44336;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .logout-btn:hover {
+        color: #c62828;
+      }
+
+      /* 🔥 폼 수정 */
+      form {
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        max-width: 400px;
+        margin: 20px auto;
+        text-align: left; /* 왼쪽 정렬 */
+      }
+      label {
+        display: block;
+        margin-top: 12px;
+        font-weight: 600;
+      }
+      input[type='text'],
+      input[type='number'] {
+        width: 100%; /* 🔥 전체 폭 */
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+      }
+      button {
+        margin-top: 15px;
+        padding: 12px;
+        background: #004882ff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 15px;
+        font-weight: bold;
+      }
+      button:hover {
+        background: #004882ff;
+      }
+
+      .new-patient {
+        display: inline-block;
+        margin: 20px auto;
+        color: #4caf50;
+        font-weight: bold;
+        text-decoration: none;
+        font-size: 16px;
+      }
+      .new-patient:hover {
+        color: #2e7d32;
+      }
+
+      table {
+        margin-top: 20px;
+        border-collapse: collapse;
+        width: 100%;
+        background: #fff;
+      }
+      th {
+        background: #004882ff;
+        color: white;
+        padding: 10px;
+      }
+      td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        text-align: center;
+      }
+      tr:nth-child(even) {
+        background: #f9f9f9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Healthbase</h1>
+      <div class="welcome">
+        <p>
+          {{ username }}님 안녕하세요! | 현재 시간: <span id="clock"></span>
+        </p>
+        <a href="{{ url_for('logout') }}" class="logout-btn">로그아웃</a>
+      </div>
+
+      <script>
+        function updateClock() {
+          let now = new Date();
+          document.getElementById('clock').innerText = now.toLocaleString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+      </script>
+
+      <!-- 검색폼 -->
+      <form method="POST">
+        <label for="name">이름</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="이름 입력"
+          required
+        />
+
+        <label for="age">나이</label>
+        <input
+          type="number"
+          id="age"
+          name="age"
+          placeholder="나이 입력"
+          required
+        />
+
+        <button type="submit">검색</button>
+      </form>
+
+      <div style="text-align: center">
+        <a href="{{ url_for('add_patient') }}" class="new-patient"
+          >+ 새 환자 등록</a
+        >
+      </div>
+
+      {% if patients %}
+      <h2>검색 결과</h2>
+      <table>
+        <tr>
+          <th>이름</th>
+          <th>나이</th>
+          <th>성별</th>
+          <th>혈액형</th>
+          <th>질병</th>
+          <th>입원일</th>
+          <th>의사</th>
+          <th>병원</th>
+          <th>보험사</th>
+          <th>청구 금액</th>
+          <th>병실 번호</th>
+          <th>입원 유형</th>
+          <th>퇴원일</th>
+          <th>복용 약</th>
+          <th>검사 결과</th>
+          <th>수정</th>
+        </tr>
+        {% for p in patients %}
+        <tr>
+          <td>{{ p.name }}</td>
+          <td>{{ p.age }}</td>
+          <td>{{ p.gender }}</td>
+          <td>{{ p.Blood_Type }}</td>
+          <td>{{ p.Medical_Condition }}</td>
+          <td>{{ p.Date_of_Admission }}</td>
+          <td>{{ p.Doctor }}</td>
+          <td>{{ p.Hospital }}</td>
+          <td>{{ p.Insurance_Provider }}</td>
+          <td>{{ p.Billing_Amount }}</td>
+          <td>{{ p.Room_Number }}</td>
+          <td>{{ p.Admission_Type }}</td>
+          <td>{{ p.Discharge_Date }}</td>
+          <td>{{ p.Medication }}</td>
+          <td>{{ p.Test_Results }}</td>
+          <td>
+            <a
+              href="{{ url_for('edit_patient', name=p.name, date=p.Date_of_Admission) }}"
+              >수정</a
+            >
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% endif %}
+    </div>
+  </body>
+</html>

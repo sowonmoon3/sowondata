@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>전체 환자 목록 - HealthBase</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f4f4f4;
+      }
+      tr:hover {
+        background-color: #f1f1f1;
+      }
+      a {
+        text-decoration: none;
+        color: blue;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>전체 환자 목록</h1>
+    <a href="{{ url_for('index') }}">메인으로</a>
+    <table border="1">
+      <tr>
+        <th>이름</th>
+        <th>나이</th>
+        <th>성별</th>
+        <th>혈액형</th>
+        <th>질병</th>
+        <th>입원일</th>
+        <th>의사</th>
+        <th>병원</th>
+        <th>보험사</th>
+        <th>청구 금액</th>
+        <th>병실 번호</th>
+        <th>입원 유형</th>
+        <th>퇴원일</th>
+        <th>복용 약</th>
+        <th>검사 결과</th>
+        <th>수정</th>
+      </tr>
+      {% for p in patients %}
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.gender }}</td>
+        <td>{{ p.Blood_Type }}</td>
+        <td>{{ p.Medical_Condition }}</td>
+        <td>{{ p.Date_of_Admission }}</td>
+        <td>{{ p.Doctor }}</td>
+        <td>{{ p.Hospital }}</td>
+        <td>{{ p.Insurance_Provider }}</td>
+        <td>{{ p.Billing_Amount }}</td>
+        <td>{{ p.Room_Number }}</td>
+        <td>{{ p.Admission_Type }}</td>
+        <td>{{ p.Discharge_Date }}</td>
+        <td>{{ p.Medication }}</td>
+        <td>{{ p.Test_Results }}</td>
+        <td>
+          <a
+            href="{{ url_for('edit_patient', name=p.name, date=p.Date_of_Admission) }}"
+            >수정</a
+          >
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
